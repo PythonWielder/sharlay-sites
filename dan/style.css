@@ -1,0 +1,24 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --accent: #e2541b; }
+body { min-width: 320px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; background: #e3f0fa; color: #1c2740; font: 400 1.125rem/1.6 "Archivo", sans-serif; }
+main { display: flex; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(2.5rem, 8vh, 6rem) clamp(1.5rem, 7vw, 8rem) 2rem; }
+img { display: block; flex: none; width: clamp(14rem, 25vw, 24rem); height: auto; border-radius: 3px; }
+h1 { font-size: clamp(2.5rem, 6vw, 6rem); font-weight: 700; font-stretch: 125%; line-height: 1; letter-spacing: -.03em; }
+.role { margin: 1.75rem 0 1.25rem; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.35; }
+nav { margin-top: 1.5rem; }
+.chart { width: 100%; height: clamp(180px, 34vh, 360px); }
+.chart { display: block; fill: none; stroke: #26385c; stroke-width: 3; }
+.chart .limits { stroke: #93b4d0; stroke-width: 2; }
+.chart .dots { fill: #26385c; stroke: none; }
+.chart .signal { fill: #e2541b; stroke: none; }
+nav { display: flex; gap: 2rem; }
+nav a { color: inherit; font-weight: 500; text-underline-offset: .35em; text-decoration-thickness: 2px; text-decoration-color: var(--accent); padding: .5rem 0; }
+nav a:hover { text-decoration-thickness: 4px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+@media (max-width: 736px) {
+  body { overflow-x: hidden; }
+  main { flex-direction: column; align-items: flex-start; }
+  img { width: 11rem; }
+  .chart { width: 170%; margin-left: -55%; }
+}
