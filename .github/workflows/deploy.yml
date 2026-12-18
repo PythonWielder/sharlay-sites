@@ -44,8 +44,11 @@ jobs:
           WWW_DISTRIBUTION: ${{ vars.WWW_DISTRIBUTION }}
         run: |
           set -euo pipefail
+          python3 scripts/inline_css.py dan tim www
           for site in dan tim www; do
-            aws s3 sync "$site/" "s3://$BUCKET/$site/" --delete --cache-control "public, max-age=300"
+            aws s3 sync "$site/" "s3://$BUCKET/$site/" --delete --exclude "*.html" --cache-control "public, max-age=300"
+            # Browsers check for a new page on every visit; CloudFront keeps it until the refresh below
+            aws s3 sync "$site/" "s3://$BUCKET/$site/" --delete --exclude "*" --include "*.html" --cache-control "public, max-age=0, s-maxage=86400, must-revalidate"
           done
           aws cloudfront create-invalidation --distribution-id "$DAN_DISTRIBUTION" --paths "/*" --query Invalidation.Status
           aws cloudfront create-invalidation --distribution-id "$TIM_DISTRIBUTION" --paths "/*" --query Invalidation.Status
