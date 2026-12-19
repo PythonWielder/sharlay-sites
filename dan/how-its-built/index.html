@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it’s built – Dan Sharlay</title>
+  <meta name="description" content="How bodya.com and sharlay.com are built: static sites on Amazon S3 and CloudFront, deployed from GitHub with no stored keys.">
+  <link rel="canonical" href="https://dan.sharlay.com/how-its-built/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How it’s built – Dan Sharlay">
+  <meta property="og:description" content="How bodya.com and sharlay.com are built: static sites on Amazon S3 and CloudFront, deployed from GitHub with no stored keys.">
+  <meta property="og:url" content="https://dan.sharlay.com/how-its-built/">
+  <meta property="og:image" content="https://dan.sharlay.com/assets/images/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap">
+  <link rel="stylesheet" href="../../shared/card.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav class="family" aria-label="Sharlay sites">
+    <a href="https://www.sharlay.com">Sharlay</a>
+    <a href="https://dan.sharlay.com">Dan</a>
+    <a href="https://tim.sharlay.com">Tim</a>
+  </nav>
+  <main>
+    <article class="sheet">
+        <h1>How it’s built</h1>
+        <p><a href="https://www.bodya.com">bodya.com</a> and the sharlay.com sites are plain HTML, CSS and JavaScript on serverless AWS. There is no server to run or patch, and publishing a change is one <code>git push</code>.</p>
+
+        <h2>From a push to a live page</h2>
+        <ol class="steps">
+          <li><strong>Push to GitHub</strong> A change lands on the main branch.</li>
+          <li><strong>Check</strong> GitHub Actions looks for missing pages and broken local links. If it finds any, nothing is published.</li>
+          <li><strong>Sign in to AWS</strong> GitHub proves its identity with OpenID Connect and gets short-lived access. No AWS keys are stored in GitHub, and the role can only publish these files.</li>
+          <li><strong>Copy to S3</strong> Files go to a private bucket that only CloudFront can read.</li>
+          <li><strong>Live on CloudFront</strong> The cache is refreshed, and the new version is served over HTTPS from locations near the visitor.</li>
+        </ol>
+
+        <h2>The stack</h2>
+        <dl>
+          <dt>Storage</dt><dd>Amazon S3, with public access blocked</dd>
+          <dt>Delivery</dt><dd>Amazon CloudFront, plus a small CloudFront Function that turns folder addresses into pages</dd>
+          <dt>HTTPS</dt><dd>AWS Certificate Manager</dd>
+          <dt>Infrastructure</dt><dd>One AWS CloudFormation template per repository</dd>
+          <dt>Pipeline</dt><dd>GitHub Actions</dd>
+          <dt>Games</dt><dd>JavaScript with no framework and no build step</dd>
+          <dt>Live data</dt><dd>River flow from the U.S. Geological Survey and wind from the National Weather Service, requested by the player’s browser</dd>
+          <dt>Coding</dt><dd>Built with Claude Code, Anthropic’s AI coding tool</dd>
+        </dl>
+
+        <h2>Why no backend</h2>
+        <p>The games need no accounts and the pages rarely change, so there is nothing for a server or database to do. Leaving them out means less to pay for, secure and maintain.</p>
+
+        <h2>Read the code</h2>
+        <p>Both repositories are public: <a href="https://github.com/PythonWielder/bodya">bodya</a> and <a href="https://github.com/PythonWielder/sharlay-sites">sharlay-sites</a>.</p>
+    </article>
+  </main>
+  <footer><a href="../">Back to Dan Sharlay</a></footer>
+</body>
+</html>

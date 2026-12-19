@@ -1,26 +1,20 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --accent: #f0b440; }
-body { position: relative; min-width: 320px; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; align-items: center; overflow-x: hidden; background: #2b2140; color: #f4effa; font: 400 1.125rem/1.65 "Work Sans", sans-serif; }
-.script { position: absolute; z-index: -1; right: -4rem; top: 50%; height: 92vh; transform: translateY(-50%) rotate(4deg); fill: #342849; }
-body { isolation: isolate; }
-main { width: 100%; max-width: 72rem; margin: 0 auto; padding: 3rem clamp(1.5rem, 5vw, 4rem); display: grid; grid-template-columns: 17rem 1fr; gap: 2.5rem 3.5rem; align-items: start; }
-header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--accent); }
-h1 { font: 700 clamp(2.5rem, 7vw, 5.5rem)/.95 "Courier Prime", monospace; letter-spacing: -.05em; }
-header p { font-weight: 500; line-height: 1.45; }
-img { display: block; width: 100%; border-radius: 3px; }
-.about { max-width: 38rem; }
-.about p + p { margin-top: 1.25rem; color: #cfc4e0; }
-nav { margin-top: 1.5rem; }
-footer { width: 100%; max-width: 72rem; margin: 0 auto; padding: 1rem clamp(1.5rem, 5vw, 4rem) 1.5rem; font-size: .875rem; color: #b3a6c9; }
-footer a { color: inherit; text-underline-offset: .25em; }
-footer a:hover { color: #f4effa; }
-nav { display: flex; gap: 2rem; }
-nav a { color: inherit; font-weight: 500; text-underline-offset: .35em; text-decoration-thickness: 2px; text-decoration-color: var(--accent); padding: .5rem 0; }
-nav a:hover { text-decoration-thickness: 4px; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+:root { --desk: #dcc5a2; --desk-2: #c5a679; --on-desk: #1e1d21; --edge: #8a5a34; }
 
-@media (max-width: 736px) {
-  main { grid-template-columns: 1fr; gap: 2rem; }
-  img { width: 11rem; }
-  .script { display: none; }
+/* The script types itself in once, line by line */
+.script rect { transform-box: fill-box; transform-origin: left; animation: type .35s ease-out backwards; }
+@keyframes type { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .script rect { animation: none !important; } }
+
+/* Back of the card */
+.back { display: flex; flex-direction: column; justify-content: space-between; color: #f0e5d8; }
+.bio { padding: 4.5cqw 5cqw 2cqw; font-size: max(1.125rem, 2.65cqw); line-height: 1.55; }
+.facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 0 0 6px 6px; background: var(--band); color: var(--on-band); }
+.facts li { padding: 2.4cqw 2cqw 2.4cqw 5cqw; font-size: max(.9375rem, 1.8cqw); line-height: 1.35; }
+.facts li + li { padding-left: 2.5cqw; border-left: 2px solid var(--face); }
+.facts strong { display: block; font-family: var(--display); font-size: 1.2em; }
+@media (max-width: 44rem) {
+  .bio { padding: 1.5rem 1.25rem; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li, .facts li + li { padding: .75rem 1.25rem; border-left: 0; }
+  .facts li + li { border-top: 2px solid var(--face); }
 }

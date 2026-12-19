@@ -1,27 +1,46 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --accent: #e2541b; }
-body { min-width: 320px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; background: #e3f0fa; color: #1c2740; font: 400 1.125rem/1.6 "Archivo", sans-serif; }
-main { display: flex; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(2.5rem, 8vh, 6rem) clamp(1.5rem, 7vw, 8rem) 2rem; }
-img { display: block; flex: none; width: clamp(14rem, 25vw, 24rem); height: auto; border-radius: 3px; }
-h1 { font-size: clamp(2.5rem, 6vw, 6rem); font-weight: 700; font-stretch: 125%; line-height: 1; letter-spacing: -.03em; }
-.role { margin: 1.75rem 0 1.25rem; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.35; }
-nav { margin-top: 1.5rem; }
-.chart { width: 100%; height: clamp(180px, 34vh, 360px); }
-.chart { display: block; fill: none; stroke: #26385c; stroke-width: 3; }
-.chart .limits { stroke: #93b4d0; stroke-width: 2; }
-.chart .dots { fill: #26385c; stroke: none; }
-.chart .signal { fill: #e2541b; stroke: none; }
-footer { padding: 1rem clamp(1.5rem, 7vw, 8rem) 1.5rem; font-size: .875rem; color: #4a5a78; }
-footer a { color: inherit; text-underline-offset: .25em; }
-footer a:hover { color: #1c2740; }
-nav { display: flex; gap: 2rem; }
-nav a { color: inherit; font-weight: 500; text-underline-offset: .35em; text-decoration-thickness: 2px; text-decoration-color: var(--accent); padding: .5rem 0; }
-nav a:hover { text-decoration-thickness: 4px; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+:root { --desk: #9ccfee; --desk-2: #73b5e5; --on-desk: #1a2747; --edge: #e2764a; }
 
-@media (max-width: 736px) {
-  body { overflow-x: hidden; }
-  main { flex-direction: column; align-items: flex-start; }
-  img { width: 11rem; }
-  .chart { width: 170%; margin-left: -55%; }
+/* The chart draws itself once, then the out-of-range point appears */
+.chart polyline { stroke-dasharray: 1; animation: draw 1.4s ease-out; }
+.chart .signal { transform-box: fill-box; transform-origin: center; animation: pop .4s 1.1s ease-out backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes pop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .chart * { animation: none !important; } }
+
+/* Back of the card: skills and bodya.com, in the arcade’s colors */
+.back { display: flex; flex-direction: column; background: #cfe5ae; color: #1d2a24; }
+.covers { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; overflow: hidden; border-radius: 6px 6px 0 0; border-bottom: max(3px, .7cqw) solid #cf3421; background: #cf3421; }
+.covers img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5cqw; padding: 3.2cqw 4.5cqw 3.6cqw; }
+.about h2 { font: 700 max(1.5rem, 3.4cqw)/1 "Archivo", sans-serif; font-stretch: 125%; letter-spacing: -.03em; }
+.about p { margin-top: .75rem; max-width: 60ch; }
+.about a { display: inline-block; margin: .25rem 1rem 0 0; padding: .55rem 1.1rem; border: 2px solid #1d2a24; border-radius: 4px; background: #1d2a24; color: #fff; font-weight: 500; text-decoration: none; }
+.about a + a { background: none; color: #1d2a24; }
+.about a:hover { border-color: #cf3421; background: #cf3421; color: #fff; }
+.about a:focus-visible { outline-color: #1d2a24; }
+
+/* How it's built: a sheet of the same stock */
+.sheet { max-width: 46rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 6px; border-top: 8px solid #e2764a; background: #f3f8fc; color: #1a2747; box-shadow: 0 35px 50px rgb(0 0 0 / .35); }
+.sheet h1, .sheet h2 { font-stretch: 125%; line-height: 1.1; letter-spacing: -.03em; }
+.sheet h1 { font-size: clamp(2rem, 6vw, 3rem); }
+.sheet h2 { margin-top: 2.25rem; font-size: 1.375rem; }
+.sheet p { margin-top: .75rem; }
+.sheet a { color: inherit; text-underline-offset: .25em; text-decoration-color: #e2764a; text-decoration-thickness: 2px; }
+.sheet a:focus-visible { outline-color: #1a2747; }
+.steps { margin-top: 1.25rem; list-style: none; }
+.steps li { position: relative; padding: 0 0 1.25rem 2rem; }
+.steps li::before { content: ""; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: #1a2747; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 1em; bottom: -.5em; width: 2px; background: #1a2747; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:last-child::before { left: -3px; top: .3em; width: 18px; height: 18px; background: #e2764a; }
+.steps strong { display: block; }
+dl { margin-top: 1rem; display: grid; grid-template-columns: 9rem 1fr; gap: .6rem 1rem; }
+dt { font-weight: 700; }
+
+@media (max-width: 44rem) {
+  .covers { min-height: 11rem; position: relative; grid-template-columns: 1fr; }
+  .covers img { position: absolute; inset: 0; }
+  .covers img + img { display: none; }
+  .about { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem 1.25rem; }
 }
+@media (max-width: 30rem) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .75rem; } }

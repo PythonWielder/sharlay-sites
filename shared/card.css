@@ -1,0 +1,70 @@
+/* The business card all sharlay.com pages share. A card is sized by its own width (cqw units),
+   so the small cards on the landing page are the same design as the full-size ones. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-width: 320px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 0 1.25rem; overflow-x: hidden; background: linear-gradient(115deg, var(--desk) 50%, var(--desk-2) 50%) fixed; color: var(--on-desk); font: 400 1.0625rem/1.55 "Archivo", sans-serif; }
+.family, main, footer { width: 100%; max-width: 60rem; }
+.family { display: flex; gap: 1.5rem; padding: 1.25rem 0; font-weight: 500; }
+.family a { color: inherit; text-decoration: none; padding: .4rem 0; }
+.family a:first-child { margin-right: auto; font-weight: 700; font-stretch: 125%; }
+.family a:hover, .family [aria-current] { text-decoration: underline 3px var(--edge); text-underline-offset: .4em; }
+main { margin: auto 0; padding: 1rem 0; }
+footer { padding: 1.25rem 0; font-size: .9375rem; }
+footer a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--on-desk); outline-offset: 4px; }
+
+/* Colors come from the portraits: Dan has the sky, the navy jacket and the warm skin tones; Tim has the
+   black shirt, the marsh gold and the earth browns. */
+.dan { --face: #f3f8fc; --ink: #1a2747; --soft: #2f3452; --band: #1a2747; --on-band: #fff; --edge: #e2764a; --display: "Archivo", sans-serif; --text: "Archivo", sans-serif; }
+.tim { --face: #1e1d21; --ink: #ecc488; --soft: #e4dace; --band: #dfb375; --on-band: #1e1d21; --edge: #8a5a34; --display: "Courier Prime", monospace; --text: "Work Sans", sans-serif; }
+
+/* Card stock: the stacked shadows are the painted edge, the last two are the shadow on the desk */
+.holder { container-type: inline-size; width: 100%; perspective: 2000px; }
+.card { display: grid; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .1, .2, 1); color: var(--soft); font-family: var(--text); text-decoration: none; }
+.face { grid-area: 1 / 1; position: relative; min-width: 0; aspect-ratio: 7 / 4; border-radius: 6px; background: var(--face); backface-visibility: hidden;
+  box-shadow: 0 1px var(--edge), 0 2px var(--edge), 0 3px var(--edge), 0 4px var(--edge), 0 5px var(--edge), 0 6px var(--edge), 0 7px var(--edge), 0 12px 12px rgb(26 24 32 / .22), 0 35px 50px rgb(26 24 32 / .32); }
+.back { transform: rotateY(180deg); }
+.flipped { transform: rotateY(180deg); }
+
+.front { display: grid; grid-template-columns: 37% 1fr; }
+.photo { overflow: hidden; border-radius: 6px 0 0 6px; border-right: max(3px, .7cqw) solid var(--edge); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.info { min-width: 0; display: flex; flex-direction: column; }
+.who { padding: 5cqw 4.5cqw 0; }
+.name { color: var(--ink); font: 700 7.4cqw/1 var(--display); }
+.dan .name { font-stretch: 125%; letter-spacing: -.035em; white-space: nowrap; }
+.tim .name { font-size: 8.4cqw; letter-spacing: -.06em; white-space: nowrap; }
+.role { margin-top: 2.2cqw; font-size: max(.875rem, 2.5cqw); font-weight: 500; line-height: 1.35; color: var(--soft); }
+.dan .role { color: var(--ink); }
+.art { flex: 1; min-height: 0; position: relative; margin: 2cqw 0; }
+.art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.band { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding: 2.2cqw 4.5cqw; border-radius: 0 0 6px 0; background: var(--band); color: var(--on-band); font-size: max(.875rem, 1.9cqw); font-weight: 500; }
+.band a { color: inherit; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.band a:hover { text-decoration-thickness: 4px; }
+.band a:focus-visible { outline-color: currentColor; }
+
+.chart { fill: none; stroke: #1a2747; stroke-width: 4; }
+.chart .limits { stroke: #73b5e5; stroke-width: 2; }
+.chart .dots { fill: #1a2747; stroke: none; }
+.chart .signal { fill: #e2764a; stroke: none; }
+.script { fill: #786451; }
+
+.flip { display: block; margin: 2.75rem auto 0; padding: .7rem 1.5rem; border: 2px solid var(--on-desk); border-radius: 6px; background: none; color: var(--on-desk); font: 500 1rem/1.4 "Archivo", sans-serif; cursor: pointer; }
+.flip:hover { background: var(--on-desk); color: #fff; }
+/* Without JavaScript there is nothing to flip: show both sides, one above the other */
+html:not(.js) .back { grid-area: 2 / 1; transform: none; margin-top: 3rem; }
+html:not(.js) .flip { display: none; }
+
+/* Phones: a personal card stands upright */
+@media (max-width: 44rem) {
+  .upright .face { aspect-ratio: auto; }
+  .upright .front { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .upright .photo { border-right: 0; border-bottom: 4px solid var(--edge); border-radius: 6px 6px 0 0; }
+  .upright .photo img { height: auto; aspect-ratio: 5 / 4; object-position: top; }
+  .upright .who { padding: 1.5rem 1.25rem 0; }
+  .upright .name { font-size: 11.5cqw; }
+  .upright.tim .name { font-size: 12.5cqw; }
+  .upright .role { margin-top: .75rem; font-size: 1.0625rem; }
+  .upright .art { flex: none; aspect-ratio: 5 / 2; margin: .75rem 0; }
+  .upright .band { margin-top: auto; padding: .9rem 1.25rem; border-radius: 0 0 6px 6px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
