@@ -9,7 +9,7 @@
 
 /* Back of the card: skills and bodya.com, in the arcade’s colors */
 .back { display: flex; flex-direction: column; background: #cfe5ae; color: #1d2a24; }
-.covers { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; overflow: hidden; border-radius: 6px 6px 0 0; border-bottom: max(3px, .7cqw) solid #cf3421; background: #cf3421; }
+.covers { flex: 1 0 10rem; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; overflow: hidden; border-radius: 6px 6px 0 0; border-bottom: max(3px, .7cqw) solid #cf3421; background: #cf3421; }
 .covers img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5cqw; padding: 3.2cqw 4.5cqw 3.6cqw; }
 .about h2 { font: 700 max(1.5rem, 3.4cqw)/1 "Archivo", sans-serif; font-stretch: 125%; letter-spacing: -.03em; }
