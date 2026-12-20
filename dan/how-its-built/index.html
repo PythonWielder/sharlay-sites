@@ -40,7 +40,7 @@
           <dt>Security</dt><dd>No AWS keys stored in GitHub</dd>
         </dl>
 
-        <h2>bodya.com: no backend at all</h2>
+        <h2 id="bodya">bodya.com: no backend at all</h2>
         <p>The games need no accounts, so there is nothing for a server or database to do. They are plain JavaScript, with no framework and no build step. Your browser asks the U.S. Geological Survey for today’s river flow and the National Weather Service for the wind.</p>
         <p>Publishing is one <code>git push</code>. This card works the same way:</p>
         <ol class="steps">
@@ -50,7 +50,7 @@
           <li><strong>Live</strong> Files go to S3, and CloudFront serves the new version.</li>
         </ol>
 
-        <h2>Indiana Forecast Check: a data pipeline</h2>
+        <h2 id="forecast-check">Indiana Forecast Check: a data pipeline</h2>
         <p>The National Weather Service replaces its forecast all day long, and its API doesn’t keep the old ones. So this project saves them.</p>
         <ol class="steps">
           <li><strong>Collect</strong> Every hour, an AWS Lambda job saves any new official forecast for five cities, untouched, and updates the live page.</li>
