@@ -44,3 +44,6 @@ dt { font-weight: 700; }
   .about { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem 1.25rem; }
 }
 @media (max-width: 30rem) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .75rem; } }
+
+/* Keeps the Amazon and BD line on one line */
+@media (min-width: 44.01rem) { .dan .role { font-size: max(.875rem, 2.28cqw); } }
