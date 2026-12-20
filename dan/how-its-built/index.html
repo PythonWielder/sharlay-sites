@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How it’s built – Dan Sharlay</title>
-  <meta name="description" content="How bodya.com and sharlay.com are built: static sites on Amazon S3 and CloudFront, deployed from GitHub with no stored keys.">
+  <title>How they’re built – Dan Sharlay</title>
+  <meta name="description" content="How an arcade of silly games and a weather forecast checker are built on serverless AWS, with Claude Code.">
   <link rel="canonical" href="https://dan.sharlay.com/how-its-built/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="How it’s built – Dan Sharlay">
-  <meta property="og:description" content="How bodya.com and sharlay.com are built: static sites on Amazon S3 and CloudFront, deployed from GitHub with no stored keys.">
+  <meta property="og:title" content="How they’re built – Dan Sharlay">
+  <meta property="og:description" content="How an arcade of silly games and a weather forecast checker are built on serverless AWS, with Claude Code.">
   <meta property="og:url" content="https://dan.sharlay.com/how-its-built/">
   <meta property="og:image" content="https://dan.sharlay.com/assets/images/card.png">
   <meta property="og:image:width" content="1200">
@@ -29,36 +29,39 @@
   </nav>
   <main>
     <article class="sheet">
-        <h1>How it’s built</h1>
-        <p><a href="https://www.bodya.com">bodya.com</a> and the sharlay.com sites are plain HTML, CSS and JavaScript on serverless AWS. There is no server to run or patch, and publishing a change is one <code>git push</code>.</p>
+        <h1>How they’re built</h1>
+        <p>Two projects, two kinds of problem. <a href="https://www.bodya.com">bodya.com</a> is an arcade that runs entirely in your browser. <a href="https://weather.sharlay.com">Indiana Forecast Check</a> is a data pipeline that saves weather forecasts and tests them against what happened. I built both with Claude Code, Anthropic’s AI coding tool.</p>
 
-        <h2>From a push to a live page</h2>
-        <ol class="steps">
-          <li><strong>Push to GitHub</strong> A change lands on the main branch.</li>
-          <li><strong>Check</strong> GitHub Actions looks for missing pages and broken local links. If it finds any, nothing is published.</li>
-          <li><strong>Sign in to AWS</strong> GitHub proves its identity with OpenID Connect and gets short-lived access. No AWS keys are stored in GitHub, and the role can only publish these files.</li>
-          <li><strong>Copy to S3</strong> Files go to a private bucket that only CloudFront can read.</li>
-          <li><strong>Live on CloudFront</strong> The cache is refreshed, and the new version is served over HTTPS from locations near the visitor.</li>
-        </ol>
-
-        <h2>The stack</h2>
+        <h2>What they share</h2>
         <dl>
-          <dt>Storage</dt><dd>Amazon S3, with public access blocked</dd>
-          <dt>Delivery</dt><dd>Amazon CloudFront, plus a small CloudFront Function that turns folder addresses into pages</dd>
-          <dt>HTTPS</dt><dd>AWS Certificate Manager</dd>
-          <dt>Infrastructure</dt><dd>One AWS CloudFormation template per repository</dd>
-          <dt>Pipeline</dt><dd>GitHub Actions</dd>
-          <dt>Games</dt><dd>JavaScript with no framework and no build step</dd>
-          <dt>Live data</dt><dd>River flow from the U.S. Geological Survey and wind from the National Weather Service, requested by the player’s browser</dd>
-          <dt>Coding</dt><dd>Built with Claude Code, Anthropic’s AI coding tool</dd>
+          <dt>Hosting</dt><dd>Private Amazon S3 storage behind CloudFront, over HTTPS. No servers to run or patch</dd>
+          <dt>Infrastructure</dt><dd>Written as code in AWS CloudFormation</dd>
+          <dt>Checks</dt><dd>GitHub Actions tests every change</dd>
+          <dt>Security</dt><dd>No AWS keys stored in GitHub</dd>
         </dl>
 
-        <h2>Why no backend</h2>
-        <p>The games need no accounts and the pages rarely change, so there is nothing for a server or database to do. Leaving them out means less to pay for, secure and maintain.</p>
+        <h2>bodya.com: no backend at all</h2>
+        <p>The games need no accounts, so there is nothing for a server or database to do. They are plain JavaScript, with no framework and no build step. Your browser asks the U.S. Geological Survey for today’s river flow and the National Weather Service for the wind.</p>
+        <p>Publishing is one <code>git push</code>. This card works the same way:</p>
+        <ol class="steps">
+          <li><strong>Push to GitHub</strong> A change lands on the main branch.</li>
+          <li><strong>Check</strong> If a page is missing or a local link is broken, nothing is published.</li>
+          <li><strong>Sign in to AWS</strong> GitHub proves its identity and gets short-lived access that can only publish these files.</li>
+          <li><strong>Live</strong> Files go to S3, and CloudFront serves the new version.</li>
+        </ol>
+
+        <h2>Indiana Forecast Check: a data pipeline</h2>
+        <p>The National Weather Service replaces its forecast all day long, and its API doesn’t keep the old ones. So this project saves them.</p>
+        <ol class="steps">
+          <li><strong>Collect</strong> Every hour, an AWS Lambda job saves any new official forecast for five cities, untouched, and updates the live page.</li>
+          <li><strong>Compare</strong> Python and DuckDB match past forecasts with NOAA’s official records. So far that covers NOAA’s GFS computer model since 2021.</li>
+          <li><strong>Verify</strong> A separate program recalculates random results from the raw files. It has already caught one real mistake.</li>
+          <li><strong>Show</strong> A TypeScript site draws the charts from small data files, with no database behind it.</li>
+        </ol>
+        <p>A cost breaker watches usage and spending, and pauses the project if either gets out of hand.</p>
 
         <h2>Go deeper</h2>
-        <p>The <a href="https://github.com/PythonWielder/bodya#readme">bodya documentation</a> on GitHub has the full picture: architecture diagrams, how the live data works, the decisions and what they cost, security and a runbook.</p>
-        <p>The code is public too: <a href="https://github.com/PythonWielder/bodya">bodya</a> and <a href="https://github.com/PythonWielder/sharlay-sites">sharlay-sites</a>.</p>
+        <p>Each project has full documentation on GitHub, with architecture diagrams, decisions and what they cost: <a href="https://github.com/PythonWielder/bodya#readme">bodya</a> and <a href="https://github.com/PythonWielder/forecast-check#readme">Indiana Forecast Check</a>. The code for <a href="https://github.com/PythonWielder/sharlay-sites">this card</a> is public too.</p>
     </article>
   </main>
   <footer><a href="../">Back to Dan Sharlay</a></footer>
