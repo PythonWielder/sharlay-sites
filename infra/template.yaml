@@ -82,16 +82,26 @@ Resources:
           return request;
         }
 
+  # CloudFront's Free flat-rate plan needs a web ACL and covers its cost. Attached outside this
+  # template, so cancel the plan before deleting this stack, and never leave the ACL without a plan.
+  DanWebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: !Sub "${AWS::StackName}-dan"
+      Scope: CLOUDFRONT
+      DefaultAction: { Allow: {} }
+      VisibilityConfig: { CloudWatchMetricsEnabled: false, SampledRequestsEnabled: false, MetricName: dan }
+
   DanDistribution:
     Type: AWS::CloudFront::Distribution
     Properties:
       DistributionConfig:
         Enabled: true
+        WebACLId: !GetAtt DanWebAcl.Arn
         Comment: dan.sharlay.com
         Aliases: !If [HasCert, [dan.sharlay.com], !Ref "AWS::NoValue"]
         HttpVersion: http2and3
         IPV6Enabled: true
-        PriceClass: PriceClass_100
         DefaultRootObject: index.html
         Origins:
           - Id: s3
@@ -235,6 +245,7 @@ Resources:
                   - !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${WwwDistribution}"
 
 Outputs:
+  DanWebAclArn: { Value: !GetAtt DanWebAcl.Arn }
   BucketName: { Value: !Ref Bucket }
   DeployRoleArn: { Value: !GetAtt DeployRole.Arn }
   DanDistributionId: { Value: !Ref DanDistribution }
