@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How they’re built – Dan Sharlay</title>
-  <meta name="description" content="How an arcade of silly games and a weather forecast checker are built on serverless AWS, with Claude Code.">
+  <meta name="description" content="How three browser games and a weather forecast checker are built on serverless AWS, with Claude Code.">
   <link rel="canonical" href="https://dan.sharlay.com/how-its-built/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="How they’re built – Dan Sharlay">
-  <meta property="og:description" content="How an arcade of silly games and a weather forecast checker are built on serverless AWS, with Claude Code.">
+  <meta property="og:description" content="How three browser games and a weather forecast checker are built on serverless AWS, with Claude Code.">
   <meta property="og:url" content="https://dan.sharlay.com/how-its-built/">
   <meta property="og:image" content="https://dan.sharlay.com/assets/images/card.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   <main>
     <article class="sheet">
         <h1>How they’re built</h1>
-        <p>Two projects, two kinds of problem. <a href="https://www.bodya.com">bodya.com</a> is an arcade that runs entirely in your browser. <a href="https://weather.sharlay.com">Indiana Forecast Check</a> is a data pipeline that saves weather forecasts and tests them against what happened. I built both with Claude Code, Anthropic’s AI coding tool.</p>
+        <p>Two projects, two kinds of problem. <a href="https://www.bodya.com">bodya.com</a> is three games that run entirely in your browser. <a href="https://weather.sharlay.com">Indiana Forecast Check</a> is a data pipeline that saves weather forecasts and tests them against what happened. I built both with Claude Code, Anthropic’s AI coding tool.</p>
 
         <h2>What they share</h2>
         <dl>
@@ -41,7 +41,7 @@
         </dl>
 
         <h2 id="bodya">bodya.com: no backend at all</h2>
-        <p>The games need no accounts, so there is nothing for a server or database to do. They are plain JavaScript, with no framework and no build step. Your browser asks the U.S. Geological Survey for today’s river flow and the National Weather Service for the wind.</p>
+        <p>The games need no accounts, so there is nothing for a server or database to do. They are plain JavaScript, with no framework and no build step. For Honk River, your browser asks the U.S. Geological Survey for today’s river flow. You can also read <a href="https://github.com/PythonWielder/bodya/tree/main/prompts">the prompts behind each game</a>.</p>
         <p>Publishing is one <code>git push</code>. This card works the same way:</p>
         <ol class="steps">
           <li><strong>Push to GitHub</strong> A change lands on the main branch.</li>
